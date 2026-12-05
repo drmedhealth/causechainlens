@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (driven by next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * CauseChainLens design system: an archival, official-document style. Serif headings
+ * (Newsreader), Public Sans body, IBM Plex Mono for form labels and intervals; ruled lines, thin
+ * borders, small radii (4-6px), no hard-offset shadows; slow, restrained motion.
+ * SOLID COLOURS ONLY: every fill is a token, no colour blends and no blurred glow blobs.
+ * Tokens are "R G B" triplets so Tailwind opacity modifiers work (bg-primary/10).
+ * Text/background pairs are chosen for WCAG 2.2 AA in both themes.
+ */
+/*
+ * Palette: deep aubergine ink, royal violet primary, muted antique gold accent, slate secondary,
+ * warm paper surfaces. Token names (navy, sun, pop) are generic slots; the values are this app's.
+ * Every text/background pair was checked for WCAG 2.2 AA in both modes. `rule` is the border
+ * token for form controls (at least 3:1 against the surface, WCAG 1.4.11).
+ */
+:root {
+  --c-canvas: 247 245 240; /* warm paper */
+  --c-surface: 255 254 251;
+  --c-surface-2: 239 235 226;
+  --c-ink: 31 22 48; /* deep aubergine ink */
+  --c-muted: 84 76 100;
+  --c-line: 190 182 200;
+  --c-rule: 128 118 142;
+  --c-shadow: 31 22 48;
+  --c-primary: 91 63 168; /* royal violet */
+  --c-primary-ink: 255 255 255;
+  --c-navy: 42 30 66; /* aubergine (token name kept from the family) */
+  --c-navy-deep: 31 22 48;
+  --c-electric: 112 84 200;
+  --c-sun: 201 162 39; /* antique gold: a fill, never text on light */
+  --c-sun-soft: 246 238 210;
+  --c-pop: 74 85 104; /* slate secondary */
+  --c-pop-on: 255 255 255;
+  --c-pop-ink: 74 85 104;
+  --c-pop-soft: 230 233 238;
+  --c-sky-soft: 237 232 248;
+  --c-ok: 21 115 61;
+  --c-ok-soft: 223 243 230;
+  --c-warn: 166 64 0; /* findings: warning (burnt orange, distinct from gold) */
+  --c-warn-soft: 255 236 219;
+  --c-danger: 178 34 52; /* findings: error */
+  --c-danger-soft: 252 228 231;
+  --c-info: 16 98 138; /* findings: suggestion (teal, distinct from violet) */
+  --c-info-soft: 222 238 246;
+  --c-on-navy: 255 255 255;
+  --c-sun-ink: 31 22 48;
+  color-scheme: light;
+}
+
+.dark {
+  --c-canvas: 20 16 31;
+  --c-surface: 30 24 46;
+  --c-surface-2: 42 34 62;
+  --c-ink: 240 236 248;
+  --c-muted: 184 175 204;
+  --c-line: 92 80 122;
+  --c-rule: 120 108 150;
+  --c-shadow: 6 4 12;
+  --c-primary: 176 152 240;
+  --c-primary-ink: 20 16 31;
+  --c-navy: 26 20 42;
+  --c-navy-deep: 14 11 22;
+  --c-electric: 150 125 235;
+  --c-sun: 214 178 72;
+  --c-sun-soft: 58 48 18;
+  --c-pop: 148 160 180;
+  --c-pop-on: 20 16 31;
+  --c-pop-ink: 176 186 204;
+  --c-pop-soft: 40 44 56;
+  --c-sky-soft: 46 36 78;
+  --c-ok: 98 214 140;
+  --c-ok-soft: 18 50 34;
+  --c-warn: 245 160 90;
+  --c-warn-soft: 64 36 14;
+  --c-danger: 255 135 150;
+  --c-danger-soft: 72 20 32;
+  --c-info: 110 190 230;
+  --c-info-soft: 16 44 60;
+  --c-on-navy: 255 255 255;
+  --c-sun-ink: 20 16 31;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: rgb(var(--c-canvas));
+  --color-surface: rgb(var(--c-surface));
+  --color-surface-2: rgb(var(--c-surface-2));
+  --color-ink: rgb(var(--c-ink));
+  --color-muted: rgb(var(--c-muted));
+  --color-line: rgb(var(--c-line));
+  --color-rule: rgb(var(--c-rule));
+  --color-shadow: rgb(var(--c-shadow));
+  --color-primary: rgb(var(--c-primary));
+  --color-primary-ink: rgb(var(--c-primary-ink));
+  --color-navy: rgb(var(--c-navy));
+  --color-navy-deep: rgb(var(--c-navy-deep));
+  --color-electric: rgb(var(--c-electric));
+  --color-sun: rgb(var(--c-sun));
+  --color-sun-soft: rgb(var(--c-sun-soft));
+  --color-sun-ink: rgb(var(--c-sun-ink));
+  --color-pop: rgb(var(--c-pop));
+  --color-pop-ink: rgb(var(--c-pop-ink));
+  --color-pop-on: rgb(var(--c-pop-on));
+  --color-info: rgb(var(--c-info));
+  --color-info-soft: rgb(var(--c-info-soft));
+  --color-pop-soft: rgb(var(--c-pop-soft));
+  --color-sky-soft: rgb(var(--c-sky-soft));
+  --color-ok: rgb(var(--c-ok));
+  --color-ok-soft: rgb(var(--c-ok-soft));
+  --color-warn: rgb(var(--c-warn));
+  --color-warn-soft: rgb(var(--c-warn-soft));
+  --color-danger: rgb(var(--c-danger));
+  --color-danger-soft: rgb(var(--c-danger-soft));
+  --color-on-navy: rgb(var(--c-on-navy));
+
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:
+    var(--font-public-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Small radii, like a well-made printed form. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
+  --radius-4xl: 6px;
+  --ease-quiet: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Hairline elevation only: no hard-offset shadows. */
+  --shadow-soft: 0 1px 0 rgb(var(--c-shadow) / 0.05);
+  --shadow-lift: 0 1px 2px rgb(var(--c-shadow) / 0.08);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-fade-in: fade-in 0.7s var(--ease-quiet) both;
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    font-weight: 500;
+  }
+  a {
+    @apply text-primary;
+  }
+  ::selection {
+    @apply bg-sun-soft text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-primary));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: rgb(var(--c-sun));
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-line) / 0.6) transparent;
+  }
+  /* Fine-line iconography everywhere. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Buttons are utilities so variants and @apply compose (Tailwind 4). Quiet: colour changes only. */
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-[5px] border border-transparent px-4 py-2.5 font-sans text-[14.5px] leading-none font-semibold whitespace-nowrap no-underline select-none;
+  @apply transition-[background-color,border-color,color] duration-300 ease-quiet;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-sm {
+  @apply px-3 py-2 text-sm;
+}
+@utility btn-lg {
+  @apply px-6 py-3 text-base;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-primary-ink hover:bg-navy dark:hover:bg-primary/85;
+}
+/* Slate secondary button; its text token is chosen for AA in each mode. */
+@utility btn-pop {
+  @apply btn bg-pop text-pop-on hover:bg-pop/85;
+}
+@utility btn-sun {
+  @apply btn bg-sun text-sun-ink hover:bg-sun/85;
+}
+@utility btn-ghost {
+  @apply btn bg-transparent text-ink hover:bg-ink/[0.06];
+}
+@utility btn-outline {
+  @apply btn border-rule bg-surface text-ink hover:border-primary hover:text-primary;
+}
+@utility btn-on-navy {
+  @apply btn border-on-navy/40 bg-transparent text-on-navy hover:border-on-navy/70 hover:bg-on-navy/10;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-md border border-line/70 bg-surface dark:border-line;
+  }
+  .card-flat {
+    @apply rounded-md border border-line/60 bg-surface;
+  }
+  .card-hover {
+    @apply transition-colors duration-300 ease-quiet hover:border-primary/60;
+  }
+
+  /* Forms: ruled, thin-bordered controls. */
+  .input {
+    @apply w-full rounded border border-rule bg-surface px-3 py-2 text-ink transition-colors duration-200;
+    @apply placeholder:text-muted hover:border-ink/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block font-mono text-[11.5px] font-medium tracking-[0.08em] text-muted uppercase;
+  }
+  /* Small-caps feel for line letters, item numbers and intervals. */
+  .smallcaps {
+    @apply font-mono text-[11.5px] font-medium tracking-[0.08em] uppercase;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded border border-rule bg-surface px-3 py-1 text-sm font-medium text-ink transition-colors duration-200;
+  }
+  .chip-active {
+    @apply border-primary bg-primary text-primary-ink;
+  }
+  .ruled {
+    @apply border-b border-line/70 dark:border-line;
+  }
+
+  /* Typography */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 border-l-2 border-sun pl-2 font-mono text-xs font-medium tracking-[0.16em] text-primary uppercase;
+  }
+  .section-title {
+    @apply font-display text-3xl font-semibold text-ink sm:text-4xl;
+  }
+  .section-sub {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
+  }
+  .mark-block {
+    @apply rounded-sm px-1;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .kbd {
+    @apply inline-flex min-w-[1.4rem] items-center justify-center rounded-sm border border-line px-1.5 py-px font-mono text-[11px] font-medium text-muted;
+  }
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition:
+      text-decoration-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Prose for content pages */
+  .prose-page {
+    @apply max-w-3xl text-[16px] leading-relaxed text-ink;
+  }
+  .prose-page h2 {
+    @apply mt-10 mb-3 border-b border-line/70 pb-2 text-2xl dark:border-line;
+  }
+  .prose-page h3 {
+    @apply mt-6 mb-2 text-lg;
+  }
+  .prose-page p {
+    @apply mb-4 text-ink/90;
+  }
+  .prose-page ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-page ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
+  }
+  .prose-page a {
+    @apply font-medium underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .prose-page .not-prose p,
+  .prose-page .not-prose h3 {
+    @apply mt-0 mb-0;
+  }
+  .prose-page .not-prose p + p {
+    @apply mt-2;
+  }
+  .prose-page code {
+    @apply rounded-sm bg-surface-2 px-1.5 py-0.5 font-mono text-[0.88em];
+  }
+
+  /* Margin annotation beside a worksheet line, like an editor's note. */
+  .margin-note {
+    @apply border-l-2 py-1 pl-3 text-sm leading-snug;
+  }
+
+  /* Causal-chain connector between Part I lines; drawn top to bottom, line by line. */
+  .chain-connector {
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.9s var(--ease-quiet);
+  }
+  .chain-connector[data-drawn="true"] {
+    transform: scaleY(1);
+  }
+
+  /* Certificate print form: ruled lines like the paper cause-of-death section. */
+  .cert-line {
+    @apply border-b border-ink/60;
+  }
+  .cert-box {
+    @apply border border-ink/70;
+  }
+
+  /* Skeleton shimmer (transform-only; off with reduced motion via the base rule) */
+  .skeleton {
+    @apply relative overflow-hidden rounded bg-ink/[0.07] dark:bg-on-navy/[0.08];
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-color: rgb(var(--c-surface) / 0.55);
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* ---- Print: only the certificate worksheet ---- */
+@media print {
+  @page {
+    margin: 16mm 16mm 18mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .print-sheet * {
+    color: #000 !important;
+  }
+}
+
+/* Referenced from component CSS (not only via utilities), so declared globally too. */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

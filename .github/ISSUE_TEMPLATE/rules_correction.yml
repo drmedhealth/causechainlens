@@ -1,0 +1,65 @@
+name: Rules correction
+description: A rule, term list or citation is wrong, out of date, or missing
+title: "[Rules] "
+labels: [rules]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Rule changes must be traceable to an official public document, so please give the source, edition and page.
+        **Use synthetic wording only.** Never include details of a real death (names, dates, case numbers, or a real certificate's wording).
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id or term list
+      description: Shown on each finding and on the Coverage page, for example CC-MECHANISM-UNDERLYING.
+      placeholder: CC-…
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - The rule flags wording the guidance accepts (false alarm)
+        - The rule misses wording the guidance warns about
+        - The citation (document, edition or page) is wrong
+        - The guidance has been revised
+        - A state requirement differs (please name the state)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example
+      description: The Part I / Part II entries (made up) that show the problem, and what you expected.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source document and edition
+      placeholder: Physician's Handbook on Medical Certification of Death, 2023 revision
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: p. 32
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the document
+      placeholder: https://www.cdc.gov/nchs/…
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: My example is synthetic and contains no identifying details of a real person.
+          required: true
